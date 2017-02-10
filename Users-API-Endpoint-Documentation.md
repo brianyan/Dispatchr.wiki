@@ -2,6 +2,8 @@
 
 The Users table can be reached via `https://dispatchr-api.herokuapp.com/users`
 
+Each endpoint will be named as follows: __REQUEST function__, where `REQUEST` is the HTTP request type and `function` is the function name.
+
 ## GET index
 __url:__ `https://dispatchr-api.herokuapp.com/users`
 
@@ -223,6 +225,36 @@ JSON returned from https://dispatchr-api.herokuapp.com/users/1/ with JSON parame
 {
     "username": "new_test"
 }
+
+{
+  "id": 1,
+  "name": "test_name",
+  "username": "new_test",
+  "email": "test@test.com",
+  "reputation": "5.0",
+  "numReviews": 1,
+  "address": {
+    "id": 1,
+    "address": "6504 Seville Rd Apt. 6, Goleta CA 93117",
+    "latitude": "0.0",
+    "longitude": "0.0",
+    "created_at": "2017-02-05T20:56:04.428Z",
+    "updated_at": "2017-02-05T20:56:04.428Z"
+  }
+}
+```
+
+## DELETE destroy
+__url:__ `https://dispatchr-api.herokuapp.com/users/`
+
+__Description:__ Deletes a user from the database given a user id.
+
+__Parameters/Usage:__ `https://dispatchr-api.herokuapp.com/users/<USERID>`
+
+
+__Sample Return:__
+```
+JSON returned from https://dispatchr-api.herokuapp.com/users/1/ 
 
 {
   "id": 1,
