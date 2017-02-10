@@ -196,3 +196,48 @@ JSON returned from https://dispatchr-api.herokuapp.com/users/reputation/1/5
   }
 }
 ```
+
+## PATCH/PUT update
+__url:__ `https://dispatchr-api.herokuapp.com/users/`
+
+__Description:__ Can update name, email, username, or address of user.
+
+__Parameters/Usage:__ 
+```
+https://dispatchr-api.herokuapp.com/users/<USERID>
+Headers:
+Content-Type: application/json
+{
+	"email": "EMAIL",
+	"password": "PASSWORD",
+    "username": "USERNAME",
+    "Address": {
+       "address": "ADDRESS"
+    }
+}
+```
+
+__Sample Return:__
+```
+JSON returned from https://dispatchr-api.herokuapp.com/users/1/ with JSON parameters:
+{
+    "username": "new_test"
+}
+
+{
+  "id": 1,
+  "name": "test_name",
+  "username": "new_test",
+  "email": "test@test.com",
+  "reputation": "5.0",
+  "numReviews": 1,
+  "address": {
+    "id": 1,
+    "address": "6504 Seville Rd Apt. 6, Goleta CA 93117",
+    "latitude": "0.0",
+    "longitude": "0.0",
+    "created_at": "2017-02-05T20:56:04.428Z",
+    "updated_at": "2017-02-05T20:56:04.428Z"
+  }
+}
+```
