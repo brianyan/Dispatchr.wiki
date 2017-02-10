@@ -3,7 +3,7 @@ This page describes any endpoints related to the Users table, including sign_up 
 
 The Users table can be reached via `https://dispatchr-api.herokuapp.com/users`
 
-Each endpoint will be named as follows: __REQUEST function__, where `REQUEST` is the HTTP request type and `function` is the function name.
+Each endpoint will be named as follows: __REQUEST function__, where `REQUEST` is the HTTP request method and `function` is the function name.
 
 ## POST sign_up
 __url__: `https://dispatchr-api.herokuapp.com/sign_up`
