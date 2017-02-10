@@ -1,5 +1,3 @@
-This page will show how to use the Dispatchr API.
-
 # Users
 
 The Users table can be reached via `https://dispatchr-api.herokuapp.com/users`
