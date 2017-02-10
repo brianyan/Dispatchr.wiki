@@ -54,7 +54,7 @@ __url:__ `https://dispatchr-api.herokuapp.com/users`
 
 __Description:__ Returns a JSON of a specific User with input id.
 
-__Parameters/Usage:__ `https://dispatchr-api.herokuapp.com/users/:id`
+__Parameters/Usage:__ `https://dispatchr-api.herokuapp.com/users/<USER_ID>`
 
 __Sample Return:__ 
 ```
@@ -136,3 +136,36 @@ JSON returned from https://dispatchr-api.herokuapp.com/users/username/?username=
 }
 ```
 
+## POST login
+__url:__ `https://dispatchr-api.herokuapp.com/login`
+
+__Description:__ Log into the application with email and password. Receive an AUTH token.
+
+__Parameters/Usage:__
+```
+Headers:
+Content-Type: application/json
+{
+	"email": "EMAIL",
+	"password": "PASSWORD"
+}
+```
+
+__Sample Return:__ 
+```
+{
+  "user": {
+    "id": 1,
+    "name": "test_name",
+    "username": "test_username",
+    "password_digest": "$2a$10$JgJj7vJzBf//vuJtfVeerOAoRMZNKyli4QxNz0YMCA7eZEZ9ZKiaW",
+    "email": "test@test.com",
+    "address_id": 1,
+    "created_at": "2017-02-05T20:56:04.435Z",
+    "updated_at": "2017-02-05T20:56:04.435Z",
+    "reputation": "0.0",
+    "numReviews": 0
+  },
+  "auth_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE1NzMwOTI3NTB9.HASK-olLmh8uKOD5DKoP4LYFEEpY3T3x9SDXWc7Ze2s"
+}
+```
