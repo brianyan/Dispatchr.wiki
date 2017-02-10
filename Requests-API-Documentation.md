@@ -414,3 +414,114 @@ JSON returned from https://dispatchr-api.herokuapp.com/requests/complete/2
   ]
 }
 ```
+
+##PATCH/PUT update
+__url:__ `https://dispatchr-api.herokuapp.com/requests/`
+
+__Description:__ Can update any attribute of request.
+
+__Parameters/Usage:__ 
+```
+Headers:
+Authorization: <AUTH_TOKEN_HERE>
+
+https://dispatchr-api.herokuapp.com/requests/<USER_ID>
+
+{
+    "request": {
+      "id" : "",
+      "hero_id" : "",
+      "expiration_date" : ""
+    }
+}
+```
+
+__Sample Return:__ 
+```
+JSON returned from https://dispatchr-api.herokuapp.com/requests/2
+
+{
+  "id": 2,
+  "user": {
+    "id": 1,
+    "name": "test_name",
+    "username": "new_test",
+    "password_digest": "$2a$10$JgJj7vJzBf//vuJtfVeerOAoRMZNKyli4QxNz0YMCA7eZEZ9ZKiaW",
+    "email": "test@test.com",
+    "address_id": 1,
+    "created_at": "2017-02-05T20:56:04.435Z",
+    "updated_at": "2017-02-10T02:44:35.957Z",
+    "reputation": "5.0",
+    "numReviews": 1
+  },
+  "hero_id": 2,
+  "status": 2,
+  "expiration_date": "0011-03-17T00:00:00.000Z",
+  "request_items": [
+    {
+      "id": 2,
+      "request_id": 2,
+      "item": {
+        "id": 2,
+        "name": "New Chips",
+        "created_at": "2017-02-05T20:59:22.587Z",
+        "updated_at": "2017-02-05T20:59:22.587Z"
+      },
+      "max_price": "10.0",
+      "quantity_description": "20"
+    }
+  ]
+}
+```
+
+## DELETE destroy
+__url:__ `https://dispatchr-api.herokuapp.com/requests/`
+
+__Description:__ Deletes a user from the database given a user id.
+
+__Parameters/Usage:__ 
+```
+Headers:
+Authorization: <AUTH_TOKEN_HERE>
+
+https://dispatchr-api.herokuapp.com/requests/<USERID>
+```
+
+
+__Sample Return:__
+```
+JSON returned from https://dispatchr-api.herokuapp.com/requests/1/ 
+
+{
+    "id": 1,
+    "user": {
+      "id": 1,
+      "name": "test_name",
+      "username": "new_test",
+      "password_digest": "$2a$10$JgJj7vJzBf//vuJtfVeerOAoRMZNKyli4QxNz0YMCA7eZEZ9ZKiaW",
+      "email": "test@test.com",
+      "address_id": 1,
+      "created_at": "2017-02-05T20:56:04.435Z",
+      "updated_at": "2017-02-10T02:44:35.957Z",
+      "reputation": "5.0",
+      "numReviews": 1
+    },
+    "hero_id": null,
+    "status": 0,
+    "expiration_date": "0005-02-17T00:00:00.000Z",
+    "request_items": [
+      {
+        "id": 1,
+        "request_id": 1,
+        "item": {
+          "id": 1,
+          "name": "Candy",
+          "created_at": "2017-02-05T20:58:45.041Z",
+          "updated_at": "2017-02-05T20:58:45.041Z"
+        },
+        "max_price": "10.0",
+        "quantity_description": "3"
+      }
+    ]
+}
+```
