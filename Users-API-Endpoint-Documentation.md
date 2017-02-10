@@ -167,3 +167,32 @@ __Sample Return:__
   "auth_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE1NzMwOTI3NTB9.HASK-olLmh8uKOD5DKoP4LYFEEpY3T3x9SDXWc7Ze2s"
 }
 ```
+
+## POST update_reputation
+__url:__ `https://dispatchr-api.herokuapp.com/users/reputation`
+
+__Description:__ Update the reputation of a user by inputting their user_id and most recent review score. The users new reputation average will be computed and updated.
+
+__Parameters/Usage:__ `https://dispatchr-api.herokuapp.com/users/reputation/<USERID>/<REVIEWSCORE>`
+
+__Sample Return:__
+```
+JSON returned from https://dispatchr-api.herokuapp.com/users/reputation/1/5
+
+{
+  "id": 1,
+  "name": "test_name",
+  "username": "test_username",
+  "email": "test@test.com",
+  "reputation": "5.0",
+  "numReviews": 1,
+  "address": {
+    "id": 1,
+    "address": "6504 Seville Rd Apt. 6, Goleta CA 93117",
+    "latitude": "0.0",
+    "longitude": "0.0",
+    "created_at": "2017-02-05T20:56:04.428Z",
+    "updated_at": "2017-02-05T20:56:04.428Z"
+  }
+}
+```
