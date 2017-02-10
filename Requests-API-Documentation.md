@@ -253,7 +253,7 @@ Authorization: <AUTH_TOKEN_HERE>
                 "max_price":10,
                 "quantity_description":"description 1"
             },
-{
+            {
                 "name":"item2",
                 "max_price":12,
                 "quantity_description":"description 2"
@@ -265,7 +265,52 @@ Authorization: <AUTH_TOKEN_HERE>
 
 __Sample Return:__ 
 ```
-here
+JSON returned from https://dispatchr-api.herokuapp.com/requests/
+
+{
+  "id": 3,
+  "user": {
+    "id": 1,
+    "name": "test_name",
+    "username": "new_test",
+    "password_digest": "$2a$10$JgJj7vJzBf//vuJtfVeerOAoRMZNKyli4QxNz0YMCA7eZEZ9ZKiaW",
+    "email": "test@test.com",
+    "address_id": 1,
+    "created_at": "2017-02-05T20:56:04.435Z",
+    "updated_at": "2017-02-10T02:44:35.957Z",
+    "reputation": "5.0",
+    "numReviews": 1
+  },
+  "hero_id": null,
+  "status": 0,
+  "expiration_date": "0011-03-17T00:00:00.000Z",
+  "request_items": [
+    {
+      "id": 3,
+      "request_id": 3,
+      "item": {
+        "id": 3,
+        "name": "Bananas",
+        "created_at": "2017-02-10T05:15:39.851Z",
+        "updated_at": "2017-02-10T05:15:39.851Z"
+      },
+      "max_price": "10.0",
+      "quantity_description": "3 pounds"
+    },
+    {
+      "id": 4,
+      "request_id": 3,
+      "item": {
+        "id": 4,
+        "name": "lettuce",
+        "created_at": "2017-02-10T05:15:39.862Z",
+        "updated_at": "2017-02-10T05:15:39.862Z"
+      },
+      "max_price": "3.5",
+      "quantity_description": "2 heads"
+    }
+  ]
+}
 ```
 
 ## POST accept_request
