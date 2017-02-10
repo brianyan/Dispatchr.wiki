@@ -5,6 +5,13 @@ The Requests table can be reached via `https://dispatchr-api.herokuapp.com/reque
 
 The Requests table __requires authentication__ via token in order to access. When making requests to this table, please include `Authorization: <AUTH_TOKEN_HERE>` in the header.
 
+Each Request has an associated `status`. The default is 0.
+```
+0 -> An unaccepted request
+1 -> An accepted (by hero) request
+2 -> A fully completed request
+```
+
 Each endpoint will be named as follows: __REQUEST function__, where `REQUEST` is the HTTP request method and `function` is the function name.
 
 ## GET index
@@ -226,6 +233,41 @@ JSON returned from https://dispatchr-api.herokuapp.com/requests/user/1
 ]
 ```
 
+## POST create
+__url:__ `https://dispatchr-api.herokuapp.com/requests/`
+
+__Description:__ Creates a new request with request items. `status` is defaulted to 0 and `hero_id` is defaulted to null.
+
+__Parameters/Usage:__ 
+```
+Headers:
+Authorization: <AUTH_TOKEN_HERE>
+
+{
+    "request":{
+        "user_id": 1,
+        "expiration_date":"DD-MM-YY",
+        "request_items":[
+            {
+                "name":"item1",
+                "max_price":10,
+                "quantity_description":"description 1"
+            },
+{
+                "name":"item2",
+                "max_price":12,
+                "quantity_description":"description 2"
+            }
+        ]
+    }
+}
+```
+
+__Sample Return:__ 
+```
+here
+```
+
 ## POST accept_request
 __url:__ `https://dispatchr-api.herokuapp.com/requests/accept`
 
@@ -259,6 +301,57 @@ JSON returned from https://dispatchr-api.herokuapp.com/requests/accept/2
   },
   "hero_id": 2,
   "status": 1,
+  "expiration_date": "0005-02-17T00:00:00.000Z",
+  "request_items": [
+    {
+      "id": 2,
+      "request_id": 2,
+      "item": {
+        "id": 2,
+        "name": "Chips",
+        "created_at": "2017-02-05T20:59:22.587Z",
+        "updated_at": "2017-02-05T20:59:22.587Z"
+      },
+      "max_price": "10.0",
+      "quantity_description": "20"
+    }
+  ]
+}
+```
+
+## POST complete_request
+__url:__ `https://dispatchr-api.herokuapp.com/requests/complete`
+
+__Description:__ Sets the status of a request to completed (status = 2).
+
+__Parameters/Usage:__ 
+```
+Headers:
+Authorization: <AUTH_TOKEN_HERE>
+
+https://dispatchr-api.herokuapp.com/requests/complete/<USER_ID>
+```
+
+__Sample Return:__ 
+```
+JSON returned from https://dispatchr-api.herokuapp.com/requests/complete/2
+
+{
+  "id": 2,
+  "user": {
+    "id": 1,
+    "name": "test_name",
+    "username": "new_test",
+    "password_digest": "$2a$10$JgJj7vJzBf//vuJtfVeerOAoRMZNKyli4QxNz0YMCA7eZEZ9ZKiaW",
+    "email": "test@test.com",
+    "address_id": 1,
+    "created_at": "2017-02-05T20:56:04.435Z",
+    "updated_at": "2017-02-10T02:44:35.957Z",
+    "reputation": "5.0",
+    "numReviews": 1
+  },
+  "hero_id": 2,
+  "status": 2,
   "expiration_date": "0005-02-17T00:00:00.000Z",
   "request_items": [
     {
