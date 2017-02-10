@@ -10,7 +10,7 @@ Each endpoint will be named as follows: __REQUEST function__, where `REQUEST` is
 ## GET index
 __url:__ `https://dispatchr-api.herokuapp.com/requests`
 
-__Description:__ Returns a JSON of all requests.
+__Description:__ Returns a JSON of all requests in reverse chronological order (newest->oldest).
 
 __Parameters/Usage:__ 
 ```
@@ -88,45 +88,191 @@ __Sample Return:__
 ]
 ```
 
-## POST sign_up
-__url__: `https://dispatchr-api.herokuapp.com/sign_up`
+## GET show
+__url:__ `https://dispatchr-api.herokuapp.com/requests`
 
-__Description:__ Signup up for the application. Receive an AUTH token.
+__Description:__ Returns a JSON of a single request given a request_id.
 
 __Parameters/Usage:__ 
 ```
 Headers:
-Content-Type: application/json
+Authorization: <AUTH_TOKEN_HERE>
 
-{
-  "name":"test_name2",
-  "email": "test2@test.com",
-  "username": "test_username",
-  "password": "test_pass",
-  "address": {
-    "address": "6969 Test Rd Apt. 6, Goleta CA 93117",
-    "latitude": 0,
-    "longitude": 0
+https://dispatchr-api.herokuapp.com/requests/<REQUEST_ID>
+```
+
+__Sample Return:__ 
+```
+JSON returned from https://dispatchr-api.herokuapp.com/requests/2
+[
+  {
+    "id": 2,
+    "user": {
+      "id": 1,
+      "name": "test_name",
+      "username": "new_test",
+      "password_digest": "$2a$10$JgJj7vJzBf//vuJtfVeerOAoRMZNKyli4QxNz0YMCA7eZEZ9ZKiaW",
+      "email": "test@test.com",
+      "address_id": 1,
+      "created_at": "2017-02-05T20:56:04.435Z",
+      "updated_at": "2017-02-10T02:44:35.957Z",
+      "reputation": "5.0",
+      "numReviews": 1
+    },
+    "hero_id": 1,
+    "status": 1,
+    "expiration_date": "0005-02-17T00:00:00.000Z",
+    "request_items": [
+      {
+        "id": 2,
+        "request_id": 2,
+        "item": {
+          "id": 2,
+          "name": "Chips",
+          "created_at": "2017-02-05T20:59:22.587Z",
+          "updated_at": "2017-02-05T20:59:22.587Z"
+        },
+        "max_price": "10.0",
+        "quantity_description": "20"
+      }
+    ]
   }
-  
-}
+   ]
+  }
+]
 ```
 
-__Sample Return__:
+## GET search_user
+__url:__ `https://dispatchr-api.herokuapp.com/requests/user`
+
+__Description:__ Returns a JSON of all Requests (in reverse chronological) made by a user given a user_id.
+
+__Parameters/Usage:__ 
 ```
-{
-  "user": {
-    "id": 4,
-    "name": "test_name2",
-    "username": "test_username",
-    "password_digest": "$2a$10$pschO83GZbimLCcflXzot.ZOmPlU2KqrzUxtej.4UFoWbQPd3PmOO",
-    "email": "test2@test.com",
-    "address_id": 4,
-    "created_at": "2017-02-10T02:52:50.103Z",
-    "updated_at": "2017-02-10T02:52:50.103Z",
-    "reputation": "0.0",
-    "numReviews": 0
+Headers:
+Authorization: <AUTH_TOKEN_HERE>
+
+https://dispatchr-api.herokuapp.com/requests/user/<USER_ID>
+```
+
+__Sample Return:__ 
+```
+JSON returned from https://dispatchr-api.herokuapp.com/requests/user/1
+[
+  {
+    "id": 2,
+    "user": {
+      "id": 1,
+      "name": "test_name",
+      "username": "new_test",
+      "password_digest": "$2a$10$JgJj7vJzBf//vuJtfVeerOAoRMZNKyli4QxNz0YMCA7eZEZ9ZKiaW",
+      "email": "test@test.com",
+      "address_id": 1,
+      "created_at": "2017-02-05T20:56:04.435Z",
+      "updated_at": "2017-02-10T02:44:35.957Z",
+      "reputation": "5.0",
+      "numReviews": 1
+    },
+    "hero_id": 1,
+    "status": 1,
+    "expiration_date": "0005-02-17T00:00:00.000Z",
+    "request_items": [
+      {
+        "id": 2,
+        "request_id": 2,
+        "item": {
+          "id": 2,
+          "name": "Chips",
+          "created_at": "2017-02-05T20:59:22.587Z",
+          "updated_at": "2017-02-05T20:59:22.587Z"
+        },
+        "max_price": "10.0",
+        "quantity_description": "20"
+      }
+    ]
   },
-  "auth_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjo0LCJleHAiOjE1NzMwOTUxNzB9.1sZ5bMLJtF72F9FtD5QB6ACSxLTPPXmCGp4sfrd4fP0"
+  {
+    "id": 1,
+    "user": {
+      "id": 1,
+      "name": "test_name",
+      "username": "new_test",
+      "password_digest": "$2a$10$JgJj7vJzBf//vuJtfVeerOAoRMZNKyli4QxNz0YMCA7eZEZ9ZKiaW",
+      "email": "test@test.com",
+      "address_id": 1,
+      "created_at": "2017-02-05T20:56:04.435Z",
+      "updated_at": "2017-02-10T02:44:35.957Z",
+      "reputation": "5.0",
+      "numReviews": 1
+    },
+    "hero_id": null,
+    "status": 0,
+    "expiration_date": "0005-02-17T00:00:00.000Z",
+    "request_items": [
+      {
+        "id": 1,
+        "request_id": 1,
+        "item": {
+          "id": 1,
+          "name": "Candy",
+          "created_at": "2017-02-05T20:58:45.041Z",
+          "updated_at": "2017-02-05T20:58:45.041Z"
+        },
+        "max_price": "10.0",
+        "quantity_description": "3"
+      }
+    ]
+  }
+]
+```
+
+## POST accept_request
+__url:__ `https://dispatchr-api.herokuapp.com/requests/accept`
+
+__Description:__ Sets the status of a request to accepted (status = 1) and sets the hero_id to the current user associated with the auth token.
+
+__Parameters/Usage:__ 
+```
+Headers:
+Authorization: <AUTH_TOKEN_HERE>
+
+https://dispatchr-api.herokuapp.com/requests/complete/<USER_ID>
+```
+
+__Sample Return:__ 
+```
+JSON returned from https://dispatchr-api.herokuapp.com/requests/accept/2
+
+{
+  "id": 2,
+  "user": {
+    "id": 1,
+    "name": "test_name",
+    "username": "new_test",
+    "password_digest": "$2a$10$JgJj7vJzBf//vuJtfVeerOAoRMZNKyli4QxNz0YMCA7eZEZ9ZKiaW",
+    "email": "test@test.com",
+    "address_id": 1,
+    "created_at": "2017-02-05T20:56:04.435Z",
+    "updated_at": "2017-02-10T02:44:35.957Z",
+    "reputation": "5.0",
+    "numReviews": 1
+  },
+  "hero_id": 2,
+  "status": 1,
+  "expiration_date": "0005-02-17T00:00:00.000Z",
+  "request_items": [
+    {
+      "id": 2,
+      "request_id": 2,
+      "item": {
+        "id": 2,
+        "name": "Chips",
+        "created_at": "2017-02-05T20:59:22.587Z",
+        "updated_at": "2017-02-05T20:59:22.587Z"
+      },
+      "max_price": "10.0",
+      "quantity_description": "20"
+    }
+  ]
 }
 ```
