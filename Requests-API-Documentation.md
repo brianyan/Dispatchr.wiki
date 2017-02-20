@@ -96,7 +96,7 @@ __Sample Return:__
 ```
 
 ## GET show
-__url:__ `https://dispatchr-api.herokuapp.com/requests`
+__url:__ `https://dispatchr-api.herokuapp.com/requests/<REQUEST_ID>`
 
 __Description:__ Returns a JSON of a single request given a request_id.
 
@@ -150,7 +150,7 @@ JSON returned from https://dispatchr-api.herokuapp.com/requests/2
 ```
 
 ## GET search_user
-__url:__ `https://dispatchr-api.herokuapp.com/requests/user`
+__url:__ `https://dispatchr-api.herokuapp.com/requests/user/<USER_ID>`
 
 __Description:__ Returns a JSON of all Requests (in reverse chronological) made by a user given a user_id.
 
@@ -314,7 +314,7 @@ JSON returned from https://dispatchr-api.herokuapp.com/requests/
 ```
 
 ## POST accept_request
-__url:__ `https://dispatchr-api.herokuapp.com/requests/accept`
+__url:__ `https://dispatchr-api.herokuapp.com/requests/accept/<ACCEPT_ID>`
 
 __Description:__ Sets the status of a request to accepted (status = 1) and sets the hero_id to the current user associated with the auth token.
 
@@ -323,7 +323,7 @@ __Parameters/Usage:__
 Headers:
 Authorization: <AUTH_TOKEN_HERE>
 
-https://dispatchr-api.herokuapp.com/requests/complete/<USER_ID>
+https://dispatchr-api.herokuapp.com/requests/accept/<ACCEPT_ID>
 ```
 
 __Sample Return:__ 
@@ -365,7 +365,7 @@ JSON returned from https://dispatchr-api.herokuapp.com/requests/accept/2
 ```
 
 ## POST complete_request
-__url:__ `https://dispatchr-api.herokuapp.com/requests/complete`
+__url:__ `https://dispatchr-api.herokuapp.com/requests/complete/<REQUEST_ID>`
 
 __Description:__ Sets the status of a request to completed (status = 2).
 
@@ -374,7 +374,7 @@ __Parameters/Usage:__
 Headers:
 Authorization: <AUTH_TOKEN_HERE>
 
-https://dispatchr-api.herokuapp.com/requests/complete/<USER_ID>
+https://dispatchr-api.herokuapp.com/requests/complete/<REQUEST_ID>
 ```
 
 __Sample Return:__ 
@@ -416,7 +416,7 @@ JSON returned from https://dispatchr-api.herokuapp.com/requests/complete/2
 ```
 
 ##PATCH/PUT update
-__url:__ `https://dispatchr-api.herokuapp.com/requests/`
+__url:__ `https://dispatchr-api.herokuapp.com/requests/<REQUEST_ID>`
 
 __Description:__ Can update any attribute of request.
 
@@ -425,7 +425,7 @@ __Parameters/Usage:__
 Headers:
 Authorization: <AUTH_TOKEN_HERE>
 
-https://dispatchr-api.herokuapp.com/requests/<USER_ID>
+https://dispatchr-api.herokuapp.com/requests/<REQUEST_ID>
 
 {
     "request": {
@@ -475,7 +475,7 @@ JSON returned from https://dispatchr-api.herokuapp.com/requests/2
 ```
 
 ## DELETE destroy
-__url:__ `https://dispatchr-api.herokuapp.com/requests/`
+__url:__ `https://dispatchr-api.herokuapp.com/requests/<REQUEST_ID>`
 
 __Description:__ Deletes a user from the database given a user id.
 
@@ -484,7 +484,7 @@ __Parameters/Usage:__
 Headers:
 Authorization: <AUTH_TOKEN_HERE>
 
-https://dispatchr-api.herokuapp.com/requests/<USERID>
+https://dispatchr-api.herokuapp.com/requests/<REQUEST_ID>
 ```
 
 
