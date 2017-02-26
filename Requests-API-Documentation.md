@@ -246,7 +246,7 @@ Authorization: <AUTH_TOKEN_HERE>
 {
     "request":{
         "user_id": 1,
-        "expiration_date":"DD-MM-YY",
+        "expiration_date":"DD-MM-YYYY",
         "request_items":[
             {
                 "name":"item1",
